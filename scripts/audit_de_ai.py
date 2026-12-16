@@ -36,6 +36,17 @@ DEFAULT_COMPLIANCE_WORDS = [
 ]
 
 
+def count_term(text: str, term: str) -> int:
+    """合规词计数：英文/缩写按词边界匹配（避免 TOGETHER 命中 ETH），中文按子串计数。"""
+    if not term:
+        return 0
+    ascii_word = all(ch.isascii() and (ch.isalnum() or ch in "-_. ") for ch in term) and any(ch.isascii() and ch.isalnum() for ch in term)
+    if ascii_word:
+        pat = r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])"
+        return len(re.findall(pat, text))
+    return text.count(term)
+
+
 def load_content(path: pathlib.Path):
     raw = path.read_text(encoding="utf-8-sig")
     suffix = path.suffix.lower()
@@ -82,6 +93,12 @@ def audit_xml(content: str, extra_bad: list[str]):
 
 def audit_md(content: str, extra_bad: list[str]):
     lines = content.splitlines()
+    # 跳过 YAML front matter（--- ... ---），避免把元数据当正文
+    if lines and lines[0].strip() == "---":
+        for k in range(1, len(lines)):
+            if lines[k].strip() == "---":
+                lines = lines[k + 1:]
+                break
     in_code = False
     prose_lines = []
     code_colons = 0
@@ -98,6 +115,10 @@ def audit_md(content: str, extra_bad: list[str]):
             if "：" in line:
                 code_colons += 1
             continue
+        if stripped.startswith("|") and stripped.endswith("|"):
+            continue  # Markdown 表格行不算正文/列表
+        if stripped.startswith("#"):
+            continue  # 标题行不计入正文句式统计
         if re.match(r"^\s*[-*•]\s+", line):
             ul_lines.append((idx, stripped[:80]))
         if re.match(r"^\s*\d+\.\s+", line):
@@ -146,7 +167,7 @@ def report_common(prose_text: str, prose_colons: list, long_paras: list, extra_b
             print(f"  [{loc}] {length}字: {preview}...")
 
     watchlist = DEFAULT_COMPLIANCE_WORDS + [w.strip() for w in extra_bad if w.strip()]
-    hits = [(w, prose_text.count(w)) for w in watchlist if prose_text.count(w) > 0]
+    hits = [(w, count_term(prose_text, w)) for w in watchlist if count_term(prose_text, w) > 0]
     print("\n--- 合规与自定义词检查 ---")
     if hits:
         for w, cnt in hits:

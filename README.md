@@ -16,7 +16,7 @@
    - 默认新建版本留回档，绝不覆写原稿；
    - **标注保护 SOP**：明确规避 `block_replace` 洗掉用户在飞书手动标黄与下划线的问题；
    - **长文分 2～3 批写入 XML**，杜绝超长输出卡死，并附带 Windows PowerShell 5.1 下 `lark-cli` 高频避坑清单（`--query=""`、`--doc-format`、`docs +media-download --token` 安全输出路径、`utf-8-sig` 读 BOM 等）。
-4. **GitHub 私有归档库文风校准**：通过本机 `gh api` 读取个人历史一档稿件，让新稿保持本人真实的口语节奏与内心 OS。
+4. **GitHub 私有归档库双边文风校准**：通过本机 `gh api` 同时读取 `articles/` 成稿（学改完后的表达与节奏）和 `drafts/` 原稿（保本人的口语节奏与实测细节），两边都校准。
 5. **开箱即用的自动化质检脚本**：内置 [`scripts/audit_de_ai.py`](./scripts/audit_de_ai.py)，一键扫描本地 Markdown、飞书 XML 或 `lark-cli docs +fetch` 导出的 JSON。
 
 ---
@@ -68,7 +68,7 @@ python scripts/audit_de_ai.py path/to/feishu_fetched.json --extra-bad "自定义
 | 仓库 | 职责定位 | 与本 Skill 的关系 |
 | :--- | :--- | :--- |
 | **`wechat-article-craft`（本仓库）** | 公众号科技/科普实测文章撰稿、去 AI 味、飞书云文档改稿与质检方法论 | 核心写作工作流 Skill |
-| `daishudi-article-archive`（私有） | 历史合作文章与配图数据归档 | 数据语料库，本 Skill 按需用 `gh api` 读取以校准文风 |
+| `<private-article-archive>`（私有，名字不公开） | 历史合作文章与配图数据归档 | 数据语料库，本 Skill 按需用 `gh api` 读取以校准文风 |
 | `openclaw-win11-qwen-feishu-skill` | OpenClaw Win11 部署与飞书机器人消息网关 | 聊天网关运维，不涉及飞书云文档编辑与撰稿 |
 | `yixiao-live-transcribe`（私有） | 直播回放音视频转文字与逐人分享整理 | 音视频转录流水线，非原创科普/实测撰稿 |
 | `liuyao-douyin-video` / `wupai-mingli` | 六爻抖音竖屏视频制作 / 五派命理合参 | 垂直领域视频与命理 Skill |

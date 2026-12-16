@@ -42,7 +42,7 @@ description: >-
    - **长时任务不要随便杀掉，短时任务不要死等，必须设置合理超时。**
 6. **飞书与 GitHub 接入底线**
    - 飞书调用遵循本机规则（如 `~/.gemini/config/rules/feishu.md`）：使用绝对路径（Windows 为 `$env:USERPROFILE\.local\bin\lark-cli.exe`，macOS/Linux 为 `~/.local/bin/lark-cli`）、一律 `--as user`、严禁执行 `auth login/logout/qrcode`。
-   - 读取私有 GitHub 文章归档库（如 `Foreverwonder/daishudi-article-archive`）一律走本机 `gh api`，不走公开 HTTP 抓取或搜索；用户飞书私密内容绝不写入公开仓库。
+   - 读取私有 GitHub 文章归档库（如 `Foreverwonder/<private-article-archive>`，具体名字见本地私有配置，不写进公开仓库）一律走本机 `gh api`，不走公开 HTTP 抓取或搜索；用户飞书私密内容绝不写入公开仓库。
 
 ---
 
@@ -50,7 +50,7 @@ description: >-
 
 ### 阶段 1：选题核验与风格校准
 1. **交叉核验原始资料**：通读甲方通稿、手册、参考稿与截图，第一时间排雷（品类边界、功能归属、合规红线），绝不被口头理解带偏。
-2. **拉取 GitHub 历史一档稿校准文风**：按 [github-archive-and-workflow.md](./references/github-archive-and-workflow.md) 用 `gh api` 抽读 5～12 篇高采用率旧稿，对齐用户的真实开篇、口语过渡与内心 OS 风格。
+2. **拉取 GitHub 历史稿双边校准文风**：按 [github-archive-and-workflow.md](./references/github-archive-and-workflow.md) 用 `gh api` 分别抽读 `articles/`（成稿，5～12 篇高采用率）与 `drafts/`（我的原稿，5～12 篇）。**两边都读**：表达、标题、节奏对齐成稿；实测细节、口语和第一手素材对齐原稿。
 3. **发给甲方的简短构思**：未亲手实测前不把软件细节写死；提供精简口语版供作者用自己的话转述，避免“一眼 AI 模板感”。
 
 ### 阶段 2：实测陪伴与素材严审

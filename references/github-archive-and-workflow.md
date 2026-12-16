@@ -2,13 +2,13 @@
 
 ## 一、读取用户的 GitHub 私有文章归档库（对齐个人文风）
 
-用户过往合作文章与草稿归档（如 `Foreverwonder/daishudi-article-archive`）通常是 **Private 私有仓库**，直接 `search_web` 或访问 `raw.githubusercontent.com` 会失败或 404。
+用户过往合作文章与草稿归档（如 `Foreverwonder/<private-article-archive>`，真名从本地私有配置取，不写进公开仓库）通常是 **Private 私有仓库**，直接 `search_web` 或访问 `raw.githubusercontent.com` 会失败或 404。
 
 ### 正确读取方式：使用本机已登录的 `gh` CLI
 1. **先确认仓库元信息与默认分支**：
    ```powershell
    $OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); chcp 65001 > $null
-   gh repo view Foreverwonder/daishudi-article-archive --json name,description,defaultBranchRef,isPrivate
+   gh repo view Foreverwonder/<private-article-archive> --json name,description,defaultBranchRef,isPrivate
    ```
 2. **用独立 Python 脚本调用 `gh api` 批量拉取目录与代表性草稿**（避免 PowerShell 单行 `python -c` 引号转义报错）：
    ```python
@@ -19,13 +19,11 @@
        data = json.loads(raw.decode("utf-8"))
        return base64.b64decode(data["content"]).decode("utf-8", errors="replace")
    ```
-3. **写前风格校准标准动作**：
-   - 先读 `README.md`、`总目录.md`、`案例清单.md`，识别用户的**一档/高采用率爆款文章**与创作基因；
-   - 从 `drafts/` 与 `articles/` 中抽读 **5～12 篇不同题材的高采用率草稿**（例如《豆包》《阶跃AI》《千问办公》等），重点学习：
-     - 开篇的生活化强钩子；
-     - 实测中的真实口语与内心 OS；
-     - 抓产品小巧思 + 贴图亲自核对验收的节奏；
-     - 面向合作博主/编辑（如袋鼠帝）的初稿厚度与备注习惯。
+3. **写前风格校准标准动作（两边都校准：成稿 + 原稿）**：
+   - 先读 `README.md`、`总目录.md`、`案例清单.md`，识别用户的**一档/高采用率文章**与创作基因；
+   - **`articles/`（成稿）读法 → 学「改完后的成稿味道」**：抽读 5～12 篇不同题材的成稿，学合作博主改完后的标题法、开头钩子、段落节奏、合规降调与收尾方式。这一路决定「发出去长什么样」，不要在成稿上找原稿的毛病。
+   - **`drafts/`（原稿）读法 → 学「我自己的语感和素材厚度」**：抽读 5～12 篇对应的原稿（优先挑高采用率的），学开篇的生活化强钩子、实测中的真实口语与内心 OS、抓产品小巧思 + 贴图亲自核对验收的节奏、面向合作博主/编辑的初稿厚度与备注习惯。这一路决定「写法不丢自己的味道」。
+   - 两路都读完再动笔：**表达与结构对齐成稿（articles），实测细节、口语和第一手素材对齐原稿（drafts）**；不要把原稿的粗糙直接交出去，也不要把原稿的个人语感洗成没有活人味的通稿。
 
 ### 安全与隐私底线
 - 用户的飞书文档内容、个人账号截图、API Key、合作方未公开 Brief **属于私密信息，严禁提交到任何公开 GitHub 仓库**。
